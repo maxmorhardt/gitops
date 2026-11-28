@@ -1,22 +1,29 @@
 fullnameOverride: valkey
 
-architecture: replication
-replicaCount: 3
+image:
+  tag: 9.1.3@sha256:3add1a336a920ea54770a001ab6feb3da5fceea96a40373a3a2cd469b815f0b7
 
 auth:
-  existingSecret: valkey-users
-  existingSecretPasswordKey: default
+  enabled: true
+  usersExistingSecret: valkey-users
+  aclUsers:
+    default:
+      permissions: "~* &* +@all"
+    squares:
+      permissions: "~squares:* resetchannels +@all -@dangerous"
 
-config:
-  maxMemory: 160mb
-  maxMemoryPolicy: volatile-ttl
-  save: ""
-  extraConfig:
-    - appendonly yes
-    - appendfsync always
-    - min-replicas-to-write 1
-    - min-replicas-max-lag 10
-    - include /etc/valkey-acl/users.conf
+replica:
+  enabled: true
+  replicas: 3
+  minReplicasToWrite: 1
+  minReplicasMaxLag: 10
+
+extraConfig: |
+  maxmemory 160mb
+  maxmemory-policy volatile-ttl
+  save ""
+  appendonly yes
+  appendfsync always
 
 resources:
   requests:
@@ -27,12 +34,12 @@ resources:
     memory: 256Mi
 
 persistence:
+  enabled: true
   storageClass: local-path-retain
   size: 2Gi
 
-pdb:
+podDisruptionBudget:
   enabled: true
-  minAvailable: 2
 
 terminationGracePeriodSeconds: 60
 
@@ -46,7 +53,8 @@ affinity:
 
 sentinel:
   enabled: true
-  masterName: valkey
+  masterSet: valkey
+  existingSecret: valkey-users
   resources:
     requests:
       cpu: 10m
@@ -54,25 +62,54 @@ sentinel:
     limits:
       cpu: 500m
       memory: 64Mi
-  masterProxy:
+  affinity:
+    podAntiAffinity:
+      requiredDuringSchedulingIgnoredDuringExecution:
+        - topologyKey: kubernetes.io/hostname
+          labelSelector:
+            matchLabels:
+              app.kubernetes.io/name: valkey-sentinel
+  podDisruptionBudget:
     enabled: true
-    resources:
-      requests:
-        cpu: 10m
-        memory: 32Mi
-      limits:
-        cpu: 500m
-        memory: 64Mi
 
-metrics:
+haproxy:
   enabled: true
+  image:
+    tag: 3.2-alpine@sha256:7816a9801a6846b912bc37e48529808e2fa87c3c47992441940f68e393ebcfeb
   resources:
     requests:
       cpu: 10m
       memory: 32Mi
     limits:
-      cpu: 250m
+      cpu: 500m
       memory: 64Mi
+  # one pod per node, so a rollout replaces in place instead of surging
+  strategy:
+    rollingUpdate:
+      maxSurge: 0
+      maxUnavailable: 1
+  affinity:
+    podAntiAffinity:
+      requiredDuringSchedulingIgnoredDuringExecution:
+        - topologyKey: kubernetes.io/hostname
+          labelSelector:
+            matchLabels:
+              app.kubernetes.io/name: valkey-haproxy
+  podDisruptionBudget:
+    enabled: true
+
+metrics:
+  enabled: true
+  exporter:
+    image:
+      tag: v1.88.0@sha256:2c8c55c63ce4d915389f03d337b8acef56aaaca9fab8728291287e612d4d6398
+    resources:
+      requests:
+        cpu: 10m
+        memory: 32Mi
+      limits:
+        cpu: 250m
+        memory: 64Mi
   serviceMonitor:
     enabled: true
     interval: 60s

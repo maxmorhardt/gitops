@@ -47,6 +47,11 @@ configs:
       type: helm
       url: docker.io/cloudpirates
       enableOCI: 'true'
+    valkey:
+      name: valkey
+      type: helm
+      url: ghcr.io/valkey-io/valkey-helm
+      enableOCI: 'true'
 
 crds:
   install: true
