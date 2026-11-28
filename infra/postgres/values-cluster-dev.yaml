@@ -1,2 +1,2 @@
 backups:
-  enabled: false
+  destinationPath: 's3://maxhq-backups/dev/18/'
