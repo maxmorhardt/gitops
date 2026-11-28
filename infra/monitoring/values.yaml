@@ -179,7 +179,6 @@ prometheusOperatorObjects:
       includeMetrics:
         - barman_cloud_cloudnative_pg_io_last_(available|failed)_backup_timestamp
         - cnpg_backends_total
-        - cnpg_collector_last_(available|failed)_backup_timestamp
         - cnpg_collector_replica_mode
         - cnpg_collector_up
         - cnpg_pg_database_size_bytes

@@ -38,20 +38,14 @@ spec:
           annotations:
             summary: More than 5% of requests through the gateway are failing
         - alert: PostgresBackupFailed
-          # the plugin's metrics where a cluster has them, the operator's own otherwise
-          expr: >-
-            (barman_cloud_cloudnative_pg_io_last_failed_backup_timestamp or cnpg_collector_last_failed_backup_timestamp)
-            > (barman_cloud_cloudnative_pg_io_last_available_backup_timestamp or cnpg_collector_last_available_backup_timestamp)
+          expr: barman_cloud_cloudnative_pg_io_last_failed_backup_timestamp > barman_cloud_cloudnative_pg_io_last_available_backup_timestamp
           for: 10m
           labels:
             severity: critical
           annotations:
             summary: The last Postgres backup failed
         - alert: PostgresBackupStale
-          expr: >-
-            time() - max by (cluster) (
-            (barman_cloud_cloudnative_pg_io_last_available_backup_timestamp or cnpg_collector_last_available_backup_timestamp) > 0
-            ) > 26 * 3600
+          expr: time() - max by (cluster) (barman_cloud_cloudnative_pg_io_last_available_backup_timestamp > 0) > 26 * 3600
           for: 1h
           labels:
             severity: critical
