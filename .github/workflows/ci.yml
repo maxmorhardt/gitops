@@ -39,10 +39,6 @@ jobs:
             helm_repo_name: kubereboot
             helm_repo_url: https://kubereboot.github.io/charts
             values_files: infra/kured/values.yaml
-          - chart: oci://docker.io/cloudpirates/valkey
-            # renovate: datasource=docker depName=docker.io/cloudpirates/valkey
-            chart_version: '0.26.1'
-            values_files: infra/valkey/values-cloudpirates.yaml
           - chart: oci://ghcr.io/valkey-io/valkey-helm/valkey
             # renovate: datasource=docker depName=ghcr.io/valkey-io/valkey-helm/valkey
             chart_version: '1.0.0'
