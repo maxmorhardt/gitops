@@ -20,6 +20,12 @@
       "managerFilePatterns": ["/(^|/)kustomization\\.ya?ml$/"],
       "datasourceTemplate": "github-releases",
       "matchStrings": ["github\\.com/(?<depName>[^/]+/[^/]+)/releases/download/(?<currentValue>v[0-9][^/]+)/"]
+    },
+    {
+      "customType": "regex",
+      "description": "track the pinned postgres operand image in the cluster values",
+      "managerFilePatterns": ["/^infra/postgres/values-cluster.*\\.ya?ml$/"],
+      "matchStrings": ["# renovate: datasource=(?<datasource>\\S+) depName=(?<depName>\\S+)\\s+imageName: \\S+?:(?<currentValue>[^@\\s]+)@(?<currentDigest>sha256:[a-f0-9]+)"]
     }
   ],
   "kubernetes": {
@@ -36,6 +42,12 @@
       "matchManagers": ["custom.regex", "argocd"],
       "automerge": false,
       "addLabels": ["deploy"]
+    },
+    {
+      "description": "a postgres major is an offline pg_upgrade, done by hand",
+      "matchPackageNames": ["ghcr.io/cloudnative-pg/postgresql"],
+      "matchUpdateTypes": ["major"],
+      "enabled": false
     },
     {
       "description": "infra bumps reach dev first, in their own PR",
