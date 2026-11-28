@@ -17,7 +17,7 @@ spec:
     helm:
       parameters:
         - name: image.tag
-          value: 2.5.9
+          value: 2.5.10
   syncPolicy:
     automated:
       prune: true
