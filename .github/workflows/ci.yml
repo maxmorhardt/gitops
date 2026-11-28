@@ -83,12 +83,6 @@ jobs:
             values_files: |
               infra/dex/values.yaml
               infra/dex/values-dev.yaml
-          - chart: oci://ghcr.io/valkey-io/valkey-helm/valkey
-            # renovate: datasource=docker depName=ghcr.io/valkey-io/valkey-helm/valkey
-            chart_version: '1.0.0'
-            values_files: |
-              infra/valkey/values.yaml
-              infra/valkey/values-dev.yaml
           - chart: cnpg/cluster
             # renovate: datasource=helm depName=cluster registryUrl=https://cloudnative-pg.github.io/charts
             chart_version: '0.9.0'

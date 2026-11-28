@@ -75,6 +75,7 @@ sentinel:
 
 haproxy:
   enabled: true
+  replicas: 2
   resources:
     requests:
       cpu: 10m
