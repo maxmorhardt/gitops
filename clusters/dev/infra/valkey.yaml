@@ -18,7 +18,6 @@ spec:
       helm:
         valueFiles:
           - $values/infra/valkey/values.yaml
-          - $values/infra/valkey/values-dev.yaml
     - repoURL: https://github.com/maxmorhardt/gitops.git
       targetRevision: main
       ref: values
