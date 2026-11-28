@@ -7,7 +7,7 @@ helmCharts:
     version: 0.26.1
     releaseName: valkey
     namespace: valkey
-    valuesFile: values.yaml
+    valuesFile: values-cloudpirates.yaml
 
 patches:
   - target:
