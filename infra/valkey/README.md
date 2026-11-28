@@ -20,6 +20,28 @@ Passwords come from the `valkey-users` SealedSecret in `clusters/<cluster>/secre
 
 Each pod rebuilds its ACL file from these when it starts, so a changed password or permission needs a pod restart, and a user added with `ACL SETUSER` does not survive one.
 
+## Failover and recovery
+
+Nothing here is backed up, because everything in Valkey is rebuilt or expires: caches, idempotency keys, the live event streams, and token revocations, which `squares-accounts` syncs back when it starts.
+
+- **Failover:** Sentinel promotes a replica once the primary has not answered for 5 seconds, and a pod that is shut down hands over first. Clients on the proxy see a couple of seconds of failed writes, then reconnect.
+- **Which pod is the primary:**
+
+  ```bash
+  kubectl -n valkey exec valkey-sentinel-0 -- sh -c \
+    'REDISCLI_AUTH="$(cat /sentinel-auth/password)" valkey-cli -p 26379 --user sentinel sentinel get-master-addr-by-name valkey'
+  ```
+
+  Ending the command with `sentinel failover valkey` moves the primary to another pod.
+- **A pod stuck on a lost node or a broken volume:** volumes are pinned to their node. Delete the claim and the pod; the pod comes back on a new volume as a replica and copies the data from the primary. The old volume is retained (see [storage](../storage/README.md)).
+
+  ```bash
+  kubectl -n valkey delete pvc valkey-data-valkey-<n> --wait=false
+  kubectl -n valkey delete pod valkey-<n>
+  ```
+
+- **Every pod down at once:** the pods come back with the same primary and the data on their volumes.
+
 ## Prod
 
 Prod runs the [CloudPirates chart](https://github.com/CloudPirates-io/helm-charts/tree/main/charts/valkey) through [`kustomization.yaml`](kustomization.yaml) with [`values-cloudpirates.yaml`](values-cloudpirates.yaml), where the chart version lives too:

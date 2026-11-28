@@ -89,6 +89,34 @@ spec:
             severity: warning
           annotations:
             summary: '{{ $labels.pod }} is down'
+        - alert: ValkeyNoWritablePrimary
+          expr: max by (cluster) (redis_connected_slaves{namespace="valkey"}) < 1
+          for: 5m
+          labels:
+            severity: critical
+          annotations:
+            summary: No Valkey primary has a replica attached, so writes are refused
+        - alert: ValkeySentinelQuorumLost
+          expr: kube_statefulset_status_replicas_ready{namespace="valkey", statefulset="valkey-sentinel"} < 2
+          for: 5m
+          labels:
+            severity: critical
+          annotations:
+            summary: Fewer than 2 Sentinels are ready, so Valkey cannot fail over
+        - alert: ValkeySentinelDown
+          expr: kube_statefulset_status_replicas_ready{namespace="valkey", statefulset="valkey-sentinel"} < 3
+          for: 30m
+          labels:
+            severity: warning
+          annotations:
+            summary: Only {{ $value }} of 3 Sentinels are ready
+        - alert: ValkeyProxyDown
+          expr: kube_deployment_status_replicas_available{namespace="valkey", deployment="valkey-haproxy"} == 0
+          for: 2m
+          labels:
+            severity: critical
+          annotations:
+            summary: No Valkey proxy pod is available, so squares cannot reach Valkey
         - alert: ValkeyMemoryHigh
           expr: redis_memory_used_bytes{namespace="valkey"} / redis_memory_max_bytes{namespace="valkey"} > 0.9 and redis_memory_max_bytes{namespace="valkey"} > 0
           for: 15m

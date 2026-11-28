@@ -156,7 +156,7 @@ prometheusOperatorObjects:
       }
       rule {
         source_labels = ["__name__"]
-        regex         = "up|go_sql_(in_use|max_open)_connections|argocd_app_info|certmanager_certificate_expiration_timestamp_seconds|kured_reboot_required|redis_(up|connected_clients|commands_processed_total|memory_used_bytes|memory_max_bytes)"
+        regex         = "up|go_sql_(in_use|max_open)_connections|argocd_app_info|certmanager_certificate_expiration_timestamp_seconds|kured_reboot_required|redis_(up|connected_clients|connected_slaves|commands_processed_total|memory_used_bytes|memory_max_bytes)"
         target_label  = "__keep"
         replacement   = "true"
       }
