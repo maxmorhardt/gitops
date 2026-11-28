@@ -5,6 +5,22 @@ CloudNativePG in two Applications: the operator in `cnpg-system` and the cluster
 role; `maxhq` is the cluster's initial database. Prod archives WAL and takes daily backups to
 `s3://maxhq-backups/prod/`, dev has no backups.
 
+## Image
+
+`cluster.imageName` pins `ghcr.io/cloudnative-pg/postgresql:<version>-system-trixie@sha256`, and
+Renovate bumps the minor and the digest. Without it the chart falls back to the bare
+`version.postgresql` tag, which upstream stopped building (frozen at 17.11 on Debian 11). It is
+set in `values-cluster-dev.yaml` for now and moves to `values-cluster.yaml` when prod follows.
+
+- The `system` flavour is the only one with the Barman Cloud binaries, which prod's
+  `barmanObjectStore` backups need. Once backups move to the Barman Cloud plugin, `minimal` is
+  enough: nothing here uses an extension.
+- A minor or digest bump is a rolling update with a switchover.
+- A major bump is an offline in-place `pg_upgrade` that stops every instance, and only works
+  between images on the same Debian release. Renovate doesn't propose it. On prod, point
+  `backups.destinationPath` at a new prefix in the same commit, so the new major's WAL doesn't
+  mix with the old archive, and take a backup right after.
+
 ## Secrets
 
 The secrets in `cnpg-database`, sealed into `clusters/<cluster>/secrets/cnpg-database/` — see
