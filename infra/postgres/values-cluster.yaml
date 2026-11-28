@@ -1,14 +1,14 @@
 type: postgresql
 
 version:
-  postgresql: '17'
+  postgresql: '18'
 
 mode: standalone
 
 cluster:
   instances: 2
   # renovate: datasource=docker depName=ghcr.io/cloudnative-pg/postgresql
-  imageName: ghcr.io/cloudnative-pg/postgresql:17.12-system-trixie@sha256:0f34d3fb12f415713ec94c3f2aa8295c7975f7114a0a8d360f26c958253bd032
+  imageName: ghcr.io/cloudnative-pg/postgresql:18.7-system-trixie@sha256:c437b7c6c00aa7e66f5d6de1dd83602391fdebd4ff776ffb1ab7aaba5e7351ad
   imagePullPolicy: Always
   storage:
     size: 20Gi
@@ -81,7 +81,7 @@ cluster:
 
 backups:
   enabled: true
-  destinationPath: 's3://maxhq-backups/prod/'
+  destinationPath: 's3://maxhq-backups/prod-pg18/'
   provider: s3
   s3:
     region: us-east-1

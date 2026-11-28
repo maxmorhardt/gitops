@@ -3,7 +3,7 @@
 CloudNativePG in two Applications: the operator in `cnpg-system` and the cluster in
 `cnpg-database`. Backs Dex, olympics, and squares, each in its own database owned by its own
 role; `maxhq` is the cluster's initial database. Prod archives WAL and takes daily backups to
-`s3://maxhq-backups/prod/`, dev has no backups.
+`s3://maxhq-backups/prod-pg18/`, dev has no backups.
 
 ## Image
 
@@ -74,5 +74,8 @@ Cluster modes are overlays added after `values-cluster.yaml` in the `valueFiles`
 1. Delete the `postgres-cluster` Cluster (recovery only runs when a cluster is created), add
    `values-cluster-recovery.yaml`, merge, and wait for every instance to be ready.
 2. Remove the overlay so the cluster runs standalone with backups enabled again.
+
+Backups from before the Postgres 18 upgrade (2026-11-28) are under `s3://maxhq-backups/prod/` and
+only restore with a 17 image; the bucket's lifecycle rule expires them.
 
 `values-cluster-hibernate.yaml` shuts the cluster down and keeps its volumes.
