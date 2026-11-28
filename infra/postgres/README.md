@@ -3,7 +3,7 @@
 CloudNativePG in two Applications: the operator in `cnpg-system` and the cluster in
 `cnpg-database`. Backs Dex, olympics, and squares, each in its own database owned by its own
 role; `maxhq` is the cluster's initial database. Prod archives WAL and takes daily backups to
-`s3://maxhq-backups/prod-pg18/`, dev has no backups.
+`s3://maxhq-backups/prod/18/`, dev has no backups.
 
 ## Image
 

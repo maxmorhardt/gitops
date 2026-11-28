@@ -81,7 +81,7 @@ cluster:
 
 backups:
   enabled: true
-  destinationPath: 's3://maxhq-backups/prod-pg18/'
+  destinationPath: 's3://maxhq-backups/prod/18/'
   provider: s3
   s3:
     region: us-east-1
