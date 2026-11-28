@@ -49,6 +49,12 @@ jobs:
             helm_repo_name: cnpg
             helm_repo_url: https://cloudnative-pg.github.io/charts
             values_files: infra/postgres/values-operator.yaml
+          - chart: cnpg/plugin-barman-cloud
+            # renovate: datasource=helm depName=plugin-barman-cloud registryUrl=https://cloudnative-pg.github.io/charts
+            chart_version: '0.9.0'
+            helm_repo_name: cnpg
+            helm_repo_url: https://cloudnative-pg.github.io/charts
+            values_files: infra/postgres/values-plugin.yaml
           - chart: cnpg/cluster
             # renovate: datasource=helm depName=cluster registryUrl=https://cloudnative-pg.github.io/charts
             chart_version: '0.9.0'

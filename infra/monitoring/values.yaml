@@ -177,6 +177,7 @@ prometheusOperatorObjects:
   podMonitors:
     metricsTuning:
       includeMetrics:
+        - barman_cloud_cloudnative_pg_io_last_(available|failed)_backup_timestamp
         - cnpg_backends_total
         - cnpg_collector_last_(available|failed)_backup_timestamp
         - cnpg_collector_replica_mode
