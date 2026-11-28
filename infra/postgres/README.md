@@ -9,8 +9,9 @@ role; `maxhq` is the cluster's initial database. Prod archives WAL and takes dai
 
 `cluster.imageName` pins `ghcr.io/cloudnative-pg/postgresql:<version>-system-trixie@sha256`, and
 Renovate bumps the minor and the digest. Without it the chart falls back to the bare
-`version.postgresql` tag, which upstream stopped building (frozen at 17.11 on Debian 11). It is
-set in `values-cluster-dev.yaml` for now and moves to `values-cluster.yaml` when prod follows.
+`version.postgresql` tag, which upstream stopped building (frozen at 17.11 on Debian 11).
+`values-cluster.yaml` holds prod's pin; `values-cluster-dev.yaml` overrides it only while dev
+runs a major ahead of prod.
 
 - The `system` flavour is the only one with the Barman Cloud binaries, which prod's
   `barmanObjectStore` backups need. Once backups move to the Barman Cloud plugin, `minimal` is
@@ -19,7 +20,8 @@ set in `values-cluster-dev.yaml` for now and moves to `values-cluster.yaml` when
 - A major bump is an offline in-place `pg_upgrade` that stops every instance, and only works
   between images on the same Debian release. Renovate doesn't propose it. On prod, point
   `backups.destinationPath` at a new prefix in the same commit, so the new major's WAL doesn't
-  mix with the old archive, and take a backup right after.
+  mix with the old archive, and take a backup right after. Once dev is on the new major, bump
+  `postgres` in maxhq's `apps/squares/compose.yaml` by hand: Renovate holds it on the old one.
 
 ## Secrets
 
