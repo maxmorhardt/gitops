@@ -1,2 +1,20 @@
+cluster:
+  # renovate: datasource=docker depName=ghcr.io/cloudnative-pg/postgresql
+  imageName: ghcr.io/cloudnative-pg/postgresql:18.7-minimal-trixie@sha256:c8caac9817d2b5e5e66297a3ccf86d9fcbd68f097aa6cc00161d83f9635e88cc
+
 backups:
   destinationPath: 's3://maxhq-backups/dev/18/'
+  method: plugin
+  pluginConfiguration:
+    name: barman-cloud.cloudnative-pg.io
+  objectStore:
+    helmHook: false
+    annotations:
+      argocd.argoproj.io/sync-wave: '-1'
+  scheduledBackups:
+    - name: daily-backup
+      schedule: '0 0 0 * * *'
+      backupOwnerReference: self
+      method: plugin
+      pluginConfiguration:
+        name: barman-cloud.cloudnative-pg.io

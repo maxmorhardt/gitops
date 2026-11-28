@@ -7,6 +7,9 @@ connects to the cluster, and renews on its own before expiry.
 
 The gateway's dev listeners read the result from `dev.maxhq.io-tls` in `envoy-gateway-system`.
 
+It also issues the self-signed certificates the Postgres operator and the Barman Cloud plugin use
+to talk to each other in `cnpg-system`.
+
 ## Credentials
 
 A Cloudflare API token with Zone → DNS: Edit on `maxhq.io`, as the

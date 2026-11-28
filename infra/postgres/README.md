@@ -5,12 +5,16 @@ CloudNativePG in two Applications: the operator in `cnpg-system` and the cluster
 role; `maxhq` is the cluster's initial database. Each cluster archives WAL and takes daily backups
 to `s3://maxhq-backups/<cluster>/18/`.
 
+Dev backs up through the Barman Cloud plugin, which a third Application, `postgres-plugin`, runs
+next to the operator; its certificates come from cert-manager. Prod uses the operator's built-in
+Barman support.
+
 ## Image
 
-Both clusters run PostgreSQL 18 on Debian trixie. `cluster.imageName` in `values-cluster.yaml`
-pins `ghcr.io/cloudnative-pg/postgresql:<version>-system-trixie` by digest; Renovate bumps the
-minor and the digest and leaves the major alone. The `system` flavour carries the Barman Cloud
-binaries the backups use.
+Both clusters run PostgreSQL 18 on Debian trixie. `cluster.imageName` pins
+`ghcr.io/cloudnative-pg/postgresql:<version>-<flavour>-trixie` by digest; Renovate bumps the
+minor and the digest and leaves the major alone. Prod runs the `system` flavour, which carries the
+Barman Cloud binaries its backups use. Dev runs `minimal`, because the plugin brings its own.
 
 ## Secrets
 
