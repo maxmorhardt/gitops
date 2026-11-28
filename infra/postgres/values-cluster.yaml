@@ -8,7 +8,7 @@ mode: standalone
 cluster:
   instances: 2
   # renovate: datasource=docker depName=ghcr.io/cloudnative-pg/postgresql
-  imageName: ghcr.io/cloudnative-pg/postgresql:18.7-system-trixie@sha256:c437b7c6c00aa7e66f5d6de1dd83602391fdebd4ff776ffb1ab7aaba5e7351ad
+  imageName: ghcr.io/cloudnative-pg/postgresql:18.7-minimal-trixie@sha256:c8caac9817d2b5e5e66297a3ccf86d9fcbd68f097aa6cc00161d83f9635e88cc
   imagePullPolicy: Always
   storage:
     size: 20Gi
@@ -81,6 +81,13 @@ cluster:
 
 backups:
   enabled: true
+  method: plugin
+  pluginConfiguration:
+    name: barman-cloud.cloudnative-pg.io
+  objectStore:
+    helmHook: false
+    annotations:
+      argocd.argoproj.io/sync-wave: '-1'
   destinationPath: 's3://maxhq-backups/prod/18/'
   provider: s3
   s3:
@@ -100,7 +107,9 @@ backups:
     - name: daily-backup
       schedule: '0 0 0 * * *'
       backupOwnerReference: self
-      method: barmanObjectStore
+      method: plugin
+      pluginConfiguration:
+        name: barman-cloud.cloudnative-pg.io
   retentionPolicy: '30d'
 
 imageCatalog:

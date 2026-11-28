@@ -1,7 +1,9 @@
 mode: recovery
 
 recovery:
-  method: object_store
+  method: plugin
+  pluginConfiguration:
+    name: barman-cloud.cloudnative-pg.io
   clusterName: postgres-cluster
   database: maxhq
   owner: maxmorhardt
