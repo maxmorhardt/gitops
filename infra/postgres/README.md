@@ -2,26 +2,15 @@
 
 CloudNativePG in two Applications: the operator in `cnpg-system` and the cluster in
 `cnpg-database`. Backs Dex, olympics, and squares, each in its own database owned by its own
-role; `maxhq` is the cluster's initial database. Prod archives WAL and takes daily backups to
-`s3://maxhq-backups/prod/`, dev has no backups.
+role; `maxhq` is the cluster's initial database. Each cluster archives WAL and takes daily backups
+to `s3://maxhq-backups/<cluster>/18/`.
 
 ## Image
 
-`cluster.imageName` pins `ghcr.io/cloudnative-pg/postgresql:<version>-system-trixie@sha256`, and
-Renovate bumps the minor and the digest. Without it the chart falls back to the bare
-`version.postgresql` tag, which upstream stopped building (frozen at 17.11 on Debian 11).
-`values-cluster.yaml` holds prod's pin; `values-cluster-dev.yaml` overrides it only while dev
-runs a major ahead of prod.
-
-- The `system` flavour is the only one with the Barman Cloud binaries, which prod's
-  `barmanObjectStore` backups need. Once backups move to the Barman Cloud plugin, `minimal` is
-  enough: nothing here uses an extension.
-- A minor or digest bump is a rolling update with a switchover.
-- A major bump is an offline in-place `pg_upgrade` that stops every instance, and only works
-  between images on the same Debian release. Renovate doesn't propose it. On prod, point
-  `backups.destinationPath` at a new prefix in the same commit, so the new major's WAL doesn't
-  mix with the old archive, and take a backup right after. Once dev is on the new major, bump
-  `postgres` in maxhq's `apps/squares/compose.yaml` by hand: Renovate holds it on the old one.
+Both clusters run PostgreSQL 18 on Debian trixie. `cluster.imageName` in `values-cluster.yaml`
+pins `ghcr.io/cloudnative-pg/postgresql:<version>-system-trixie` by digest; Renovate bumps the
+minor and the digest and leaves the major alone. The `system` flavour carries the Barman Cloud
+binaries the backups use.
 
 ## Secrets
 
@@ -35,7 +24,7 @@ The secrets in `cnpg-database`, sealed into `clusters/<cluster>/secrets/cnpg-dat
 | `postgres-admin-user` | `username`, `password` — owner of the `maxhq` database |
 | `postgres-dex-user`, `postgres-olympics-user`, `postgres-squares-user` | `username`, `password` — the declared `dex`, `olympics`, and `squares` roles |
 | `postgres-grafana-user` | `username` (`grafana`), `password` — not used in dev |
-| `aws-s3-credentials` | `ACCESS_KEY_ID`, `ACCESS_SECRET_KEY` — prod backups only |
+| `aws-s3-credentials` | `ACCESS_KEY_ID`, `ACCESS_SECRET_KEY` — the backup bucket's key, the same in both clusters |
 
 Role secrets and `postgres-superuser` carry the `cnpg.io/reload` label, without which CloudNativePG misses a new role's secret or a changed password. Create new ones with `scripts/secrets.sh new <cluster> cnpg-database/<name> ... --type kubernetes.io/basic-auth --label cnpg.io/reload=true`.
 
