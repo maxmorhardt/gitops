@@ -25,6 +25,8 @@ spec:
         auth:
           issuer: https://login.dev.maxhq.io
           jwksURI: https://login.dev.maxhq.io/keys
+        env:
+          ESPN_BASE_URL: https://site.web.api.espn.com
   syncPolicy:
     automated:
       prune: true
