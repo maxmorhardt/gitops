@@ -18,6 +18,9 @@ spec:
       parameters:
         - name: image.tag
           value: 2.5.10
+      valuesObject:
+        env:
+          ESPN_BASE_URL: https://site.web.api.espn.com
   syncPolicy:
     automated:
       prune: true
