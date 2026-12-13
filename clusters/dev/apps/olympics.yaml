@@ -13,7 +13,7 @@ spec:
   source:
     repoURL: ghcr.io/maxmorhardt/charts
     chart: olympics
-    targetRevision: 0.0.0-sha-83d233e
+    targetRevision: 0.0.0-sha-b09466c
     helm:
       parameters:
         - name: image.tag
