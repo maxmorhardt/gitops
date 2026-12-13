@@ -13,7 +13,7 @@ spec:
   source:
     repoURL: ghcr.io/maxmorhardt/charts
     chart: maxhq
-    targetRevision: 0.0.0-sha-6f9935b
+    targetRevision: 0.0.0-sha-48f58da
     helm:
       parameters:
         - name: image.tag
