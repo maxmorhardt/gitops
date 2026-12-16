@@ -92,7 +92,7 @@ Before adding a new component or upstream chart, verify:
 - **Auth**: Dex at `login.maxhq.io` / `login.dev.maxhq.io`, federating Google, Microsoft, and GitHub. Email is the identity.
 - **Data**: PostgreSQL via CloudNativePG (`postgres-operator`, `postgres-plugin` and `postgres-cluster`; each cluster backs up to `s3://maxhq-backups/<cluster>/18/` through the Barman Cloud plugin), Valkey with Sentinel for caches and the squares event streams.
 - **Observability**: Grafana Alloy (`k8s-monitoring`) scrapes every ServiceMonitor and ships metrics, logs, and events to Grafana Cloud, which also evaluates every `PrometheusRule`. Nothing is stored in-cluster. Rules live in `infra/monitoring/rules/`; dashboards and the rest of the Grafana stack are Terraform in maxhq (`infra/terraform/grafana`). The free tier caps the stack at 10k series, so every metric source keeps only what the rules and dashboards read (see `infra/monitoring/README.md`).
-- **Node maintenance**: kured coordinates rolling reboots, one node at a time, running `pre-reboot.sh` first. system-upgrade-controller tracks the k3s stable channel.
+- **Node maintenance**: kured coordinates rolling reboots, one node at a time, running `pre-reboot.sh` first. system-upgrade-controller moves k3s to the version pinned in each cluster's `system-upgrade-controller` Application, which Renovate bumps in dev a week before prod.
 
 ## Bootstrap Order
 

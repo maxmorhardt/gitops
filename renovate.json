@@ -17,6 +17,13 @@
     },
     {
       "customType": "regex",
+      "description": "track each cluster's pinned k3s version; depType names the cluster",
+      "managerFilePatterns": ["/^clusters/[^/]+/infra/system-upgrade-controller\\.yaml$/"],
+      "matchStrings": ["# renovate: datasource=(?<datasource>\\S+) depName=(?<depName>\\S+) depType=(?<depType>\\S+)\\s+value: (?<currentValue>\\S+)"],
+      "versioningTemplate": "regex:^v(?<major>\\d+)\\.(?<minor>\\d+)\\.(?<patch>\\d+)(?:-(?<prerelease>rc\\d+))?\\+k3s(?<build>\\d+)$"
+    },
+    {
+      "customType": "regex",
       "description": "track pinned github-release manifest urls in kustomizations",
       "managerFilePatterns": ["/(^|/)kustomization\\.ya?ml$/"],
       "datasourceTemplate": "github-releases",
@@ -94,6 +101,18 @@
       "groupName": "prod infrastructure",
       "additionalBranchPrefix": "prod-",
       "minimumReleaseAge": "10 days"
+    },
+    {
+      "description": "k3s cannot skip a kubernetes minor, so each one is its own step",
+      "matchPackageNames": ["k3s-io/k3s"],
+      "separateMultipleMinor": true
+    },
+    {
+      "description": "and goes in its own pr per cluster, merged by hand",
+      "matchPackageNames": ["k3s-io/k3s"],
+      "matchUpdateTypes": ["major", "minor"],
+      "groupName": null,
+      "automerge": false
     }
   ]
 }
