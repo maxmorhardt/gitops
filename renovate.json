@@ -4,15 +4,16 @@
   "customManagers": [
     {
       "customType": "regex",
-      "description": "track pinned helm chart versions in the ci validate matrix",
+      "description": "track pinned helm chart versions in the ci validate matrix; depType names the cluster whose pr moves each pin",
       "managerFilePatterns": ["/^\\.github/workflows/ci\\.ya?ml$/"],
-      "matchStrings": ["# renovate: datasource=(?<datasource>\\S+) depName=(?<depName>\\S+)(?: registryUrl=(?<registryUrl>\\S+))?[^']*'(?<currentValue>[^']+)'"]
+      "matchStrings": ["# renovate: datasource=(?<datasource>\\S+) depName=(?<depName>\\S+)(?: registryUrl=(?<registryUrl>\\S+))?(?: depType=(?<depType>\\S+))?[^']*'(?<currentValue>[^']+)'"]
     },
     {
       "customType": "regex",
-      "description": "track the pinned argo-cd chart version in bootstrap/argocd.sh",
+      "description": "track the pinned argo-cd chart version in bootstrap/argocd.sh, which follows prod",
       "managerFilePatterns": ["/^bootstrap/argocd\\.sh$/"],
-      "matchStrings": ["# renovate: datasource=(?<datasource>\\S+) depName=(?<depName>\\S+)(?: registryUrl=(?<registryUrl>\\S+))?[\\s\\S]*?--version (?<currentValue>\\S+)"]
+      "matchStrings": ["# renovate: datasource=(?<datasource>\\S+) depName=(?<depName>\\S+)(?: registryUrl=(?<registryUrl>\\S+))?[\\s\\S]*?--version (?<currentValue>\\S+)"],
+      "depTypeTemplate": "prod"
     },
     {
       "customType": "regex",
@@ -38,8 +39,8 @@
   },
   "packageRules": [
     {
-      "description": "chart bumps are reviewed and merged by hand",
-      "matchManagers": ["custom.regex", "argocd"],
+      "description": "chart and image bumps are reviewed and merged by hand",
+      "matchManagers": ["custom.regex", "kubernetes", "argocd"],
       "automerge": false,
       "addLabels": ["deploy"]
     },
@@ -50,16 +51,46 @@
       "enabled": false
     },
     {
-      "description": "infra bumps reach dev first, in their own PR",
+      "description": "infra bumps reach dev first, in their own pr",
       "matchManagers": ["argocd"],
       "matchFileNames": ["clusters/dev/**"],
       "groupName": "dev infrastructure",
       "additionalBranchPrefix": "dev-"
     },
     {
-      "description": "the same bumps reach prod once they have run in dev for a week",
+      "description": "with the ci pins that follow dev",
+      "matchDepTypes": ["dev"],
+      "groupName": "dev infrastructure",
+      "additionalBranchPrefix": "dev-"
+    },
+    {
+      "description": "dev's non-major infra bumps merge themselves once ci passes",
+      "matchManagers": ["argocd"],
+      "matchFileNames": ["clusters/dev/**"],
+      "matchUpdateTypes": ["minor", "patch"],
+      "automerge": true,
+      "automergeType": "pr",
+      "platformAutomerge": false
+    },
+    {
+      "description": "the dev ci pins merge with them",
+      "matchDepTypes": ["dev"],
+      "matchUpdateTypes": ["minor", "patch"],
+      "automerge": true,
+      "automergeType": "pr",
+      "platformAutomerge": false
+    },
+    {
+      "description": "the same bumps reach prod a week after dev picked them up at 3 days",
       "matchManagers": ["argocd"],
       "matchFileNames": ["clusters/prod/**"],
+      "groupName": "prod infrastructure",
+      "additionalBranchPrefix": "prod-",
+      "minimumReleaseAge": "10 days"
+    },
+    {
+      "description": "with the ci pins and bootstrap version that follow prod",
+      "matchDepTypes": ["prod"],
       "groupName": "prod infrastructure",
       "additionalBranchPrefix": "prod-",
       "minimumReleaseAge": "10 days"
