@@ -14,6 +14,15 @@ spec:
     repoURL: https://github.com/maxmorhardt/gitops.git
     targetRevision: main
     path: infra/system-upgrade-controller
+    kustomize:
+      patches:
+        - target:
+            kind: Plan
+          patch: |-
+            - op: add
+              path: /spec/version
+              # renovate: datasource=github-releases depName=k3s-io/k3s depType=prod
+              value: v1.37.3+k3s1
   syncPolicy:
     automated:
       prune: true

@@ -28,7 +28,7 @@ Desired state for the `dev` and `prod` k3s clusters. Argo CD on each cluster rec
 - **Data**: CloudNativePG for PostgreSQL (each cluster backs up to S3), Valkey with Sentinel for caches and
   event streams.
 - **Secrets**: SealedSecrets, sealed per cluster and edited with `scripts/secrets.sh` (see [sealed-secrets](infra/sealed-secrets/README.md)).
-- **Upgrades**: kured reboots nodes one at a time; system-upgrade-controller tracks k3s stable.
+- **Upgrades**: kured reboots nodes one at a time; system-upgrade-controller moves k3s to the version each cluster pins, a week later in prod than in dev.
 - **Observability**: Grafana Alloy (`k8s-monitoring`) ships metrics, logs, and events to Grafana Cloud (see [monitoring](infra/monitoring/README.md)); Argo CD posts deploys and failures to Telegram.
 
 Outside the clusters, [maxhq](https://github.com/maxmorhardt/maxhq) and maxhq-private publish the app charts to
