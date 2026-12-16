@@ -27,11 +27,11 @@ jobs:
             values_files: infra/dex/values.yaml
           - chart: oci://docker.io/envoyproxy/gateway-helm
             # renovate: datasource=docker depName=docker.io/envoyproxy/gateway-helm depType=dev
-            chart_version: '1.10.0'
+            chart_version: '1.10.1'
             values_files: infra/envoy-gateway/values.yaml
           - chart: oci://docker.io/envoyproxy/gateway-crds-helm
             # renovate: datasource=docker depName=docker.io/envoyproxy/gateway-crds-helm depType=dev
-            chart_version: '1.10.0'
+            chart_version: '1.10.1'
             values_files: infra/envoy-gateway/values-crds.yaml
           - chart: kubereboot/kured
             # renovate: datasource=helm depName=kured registryUrl=https://kubereboot.github.io/charts depType=dev
@@ -45,7 +45,7 @@ jobs:
             values_files: infra/valkey/values.yaml
           - chart: cnpg/cloudnative-pg
             # renovate: datasource=helm depName=cloudnative-pg registryUrl=https://cloudnative-pg.github.io/charts depType=dev
-            chart_version: '0.29.2'
+            chart_version: '0.30.0'
             helm_repo_name: cnpg
             helm_repo_url: https://cloudnative-pg.github.io/charts
             values_files: infra/postgres/values-operator.yaml
@@ -69,7 +69,7 @@ jobs:
             values_files: infra/sealed-secrets/values.yaml
           - chart: argo/argo-cd
             # renovate: datasource=helm depName=argo-cd registryUrl=https://argoproj.github.io/argo-helm depType=dev
-            chart_version: '10.20.4'
+            chart_version: '10.20.9'
             helm_repo_name: argo
             helm_repo_url: https://argoproj.github.io/argo-helm
             values_files: |
@@ -101,7 +101,7 @@ jobs:
               infra/monitoring/values-prod.yaml
           - chart: grafana/k8s-monitoring
             # renovate: datasource=helm depName=k8s-monitoring registryUrl=https://grafana.github.io/helm-charts depType=dev
-            chart_version: '4.6.2'
+            chart_version: '4.6.3'
             helm_repo_name: grafana
             helm_repo_url: https://grafana.github.io/helm-charts
             values_files: |
