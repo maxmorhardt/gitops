@@ -69,7 +69,7 @@ jobs:
             values_files: infra/sealed-secrets/values.yaml
           - chart: argo/argo-cd
             # renovate: datasource=helm depName=argo-cd registryUrl=https://argoproj.github.io/argo-helm depType=dev
-            chart_version: '10.20.9'
+            chart_version: '10.20.12'
             helm_repo_name: argo
             helm_repo_url: https://argoproj.github.io/argo-helm
             values_files: |
@@ -101,7 +101,7 @@ jobs:
               infra/monitoring/values-prod.yaml
           - chart: grafana/k8s-monitoring
             # renovate: datasource=helm depName=k8s-monitoring registryUrl=https://grafana.github.io/helm-charts depType=dev
-            chart_version: '4.6.3'
+            chart_version: '4.6.4'
             helm_repo_name: grafana
             helm_repo_url: https://grafana.github.io/helm-charts
             values_files: |
