@@ -15,7 +15,7 @@ jobs:
         include:
           - chart: argo/argo-cd
             # renovate: datasource=helm depName=argo-cd registryUrl=https://argoproj.github.io/argo-helm depType=prod
-            chart_version: '10.20.4'
+            chart_version: '10.20.6'
             helm_repo_name: argo
             helm_repo_url: https://argoproj.github.io/argo-helm
             values_files: infra/argocd/values.yaml
@@ -93,7 +93,7 @@ jobs:
               infra/postgres/values-cluster-dev.yaml
           - chart: grafana/k8s-monitoring
             # renovate: datasource=helm depName=k8s-monitoring registryUrl=https://grafana.github.io/helm-charts depType=prod
-            chart_version: '4.6.2'
+            chart_version: '4.6.3'
             helm_repo_name: grafana
             helm_repo_url: https://grafana.github.io/helm-charts
             values_files: |
