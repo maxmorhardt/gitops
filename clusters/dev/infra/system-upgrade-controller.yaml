@@ -22,7 +22,7 @@ spec:
             - op: add
               path: /spec/version
               # renovate: datasource=github-releases depName=k3s-io/k3s depType=dev
-              value: v1.37.3+k3s1
+              value: v1.37.4+k3s1
   syncPolicy:
     automated:
       prune: true
