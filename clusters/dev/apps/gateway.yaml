@@ -13,7 +13,7 @@ spec:
   source:
     repoURL: ghcr.io/maxmorhardt/charts
     chart: gateway
-    targetRevision: 0.0.0-sha-9f556b2
+    targetRevision: 0.0.0-sha-8d581a9
     helm:
       valuesObject:
         domain: dev.maxhq.io
