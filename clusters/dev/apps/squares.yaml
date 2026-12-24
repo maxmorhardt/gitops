@@ -13,7 +13,7 @@ spec:
   source:
     repoURL: ghcr.io/maxmorhardt/charts
     chart: squares
-    targetRevision: 0.0.0-sha-48f58da
+    targetRevision: 0.0.0-sha-3ca63b6
     helm:
       parameters:
         - name: image.tag
