@@ -113,7 +113,7 @@ jobs:
             helm_repo_name: jetstack
             helm_repo_url: https://charts.jetstack.io
             values_files: infra/cert-manager/values.yaml
-    uses: maxmorhardt/workflows/.github/workflows/validate-helm.yml@5c5a19b9ff061212528c9dc36780a15fd6b2b279 # v1.0.7
+    uses: maxmorhardt/workflows/.github/workflows/validate-helm.yml@767ba9b5ef2fcd34b6e23b30dc9481882e96695f # v1.0.8
     with:
       repository: ${{ github.repository }}
       chart: ${{ matrix.chart }}
@@ -124,7 +124,7 @@ jobs:
       lint: false
 
   validate-manifests:
-    uses: maxmorhardt/workflows/.github/workflows/validate-manifests.yml@5c5a19b9ff061212528c9dc36780a15fd6b2b279 # v1.0.7
+    uses: maxmorhardt/workflows/.github/workflows/validate-manifests.yml@767ba9b5ef2fcd34b6e23b30dc9481882e96695f # v1.0.8
     with:
       repository: ${{ github.repository }}
       manifests: |

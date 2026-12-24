@@ -9,4 +9,4 @@ permissions:
 
 jobs:
   pr-title:
-    uses: maxmorhardt/workflows/.github/workflows/pr-title.yml@5c5a19b9ff061212528c9dc36780a15fd6b2b279 # v1.0.7
+    uses: maxmorhardt/workflows/.github/workflows/pr-title.yml@767ba9b5ef2fcd34b6e23b30dc9481882e96695f # v1.0.8
