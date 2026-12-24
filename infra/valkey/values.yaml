@@ -56,6 +56,13 @@ sentinel:
   enabled: true
   masterSet: valkey
   existingSecret: valkey-users
+  # needs a chart release after 1.1.1, older ones ignore these
+  startupProbe:
+    timeoutSeconds: 5
+  livenessProbe:
+    timeoutSeconds: 5
+  readinessProbe:
+    timeoutSeconds: 5
   resources:
     requests:
       cpu: 10m
