@@ -17,7 +17,7 @@ spec:
     helm:
       parameters:
         - name: image.tag
-          value: sha-b25a9dd
+          value: sha-5b0190c
       valuesObject:
         route:
           hostnames:
