@@ -76,16 +76,14 @@
       "matchFileNames": ["clusters/dev/**"],
       "matchUpdateTypes": ["minor", "patch"],
       "automerge": true,
-      "automergeType": "pr",
-      "platformAutomerge": false
+      "automergeType": "pr"
     },
     {
       "description": "the dev ci pins merge with them",
       "matchDepTypes": ["dev"],
       "matchUpdateTypes": ["minor", "patch"],
       "automerge": true,
-      "automergeType": "pr",
-      "platformAutomerge": false
+      "automergeType": "pr"
     },
     {
       "description": "the same bumps reach prod a week after dev picked them up at 3 days",
