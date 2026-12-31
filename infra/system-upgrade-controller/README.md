@@ -11,9 +11,8 @@ github.com.
 
 The plans carry no version of their own. Each cluster's `clusters/<cluster>/infra/system-upgrade-controller.yaml`
 patches `spec.version` into both, so dev and prod can run different k3s releases. Renovate bumps them like the
-infra charts: a patch release reaches dev 3 days after it ships and merges itself, then prod's PR opens at 10 days
-and is merged by hand, so prod upgrades the Wednesday after dev. A Kubernetes minor gets its own PR per cluster,
-one minor at a time, merged by hand in both.
+infra charts: a release reaches dev 3 days after it ships and merges itself, then prod's does the same
+at 10 days, so prod upgrades the Wednesday after dev.
 
 ## Schedule
 
