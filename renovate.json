@@ -46,8 +46,9 @@
   },
   "packageRules": [
     {
-      "description": "chart and image bumps are reviewed and merged by hand",
+      "description": "bumps that reach both clusters at once are merged by hand; the dev and prod rules below override this",
       "matchManagers": ["custom.regex", "kubernetes", "argocd"],
+      "groupName": "shared infrastructure",
       "automerge": false,
       "addLabels": ["deploy"]
     },
@@ -58,37 +59,25 @@
       "enabled": false
     },
     {
-      "description": "infra bumps reach dev first, in their own pr",
+      "description": "infra bumps reach dev first, in their own pr, and merge themselves",
       "matchManagers": ["argocd"],
       "matchFileNames": ["clusters/dev/**"],
+      "automerge": true,
       "groupName": "dev infrastructure",
       "additionalBranchPrefix": "dev-"
     },
     {
       "description": "with the ci pins that follow dev",
       "matchDepTypes": ["dev"],
+      "automerge": true,
       "groupName": "dev infrastructure",
       "additionalBranchPrefix": "dev-"
-    },
-    {
-      "description": "dev's non-major infra bumps merge themselves once ci passes",
-      "matchManagers": ["argocd"],
-      "matchFileNames": ["clusters/dev/**"],
-      "matchUpdateTypes": ["minor", "patch"],
-      "automerge": true,
-      "automergeType": "pr"
-    },
-    {
-      "description": "the dev ci pins merge with them",
-      "matchDepTypes": ["dev"],
-      "matchUpdateTypes": ["minor", "patch"],
-      "automerge": true,
-      "automergeType": "pr"
     },
     {
       "description": "the same bumps reach prod a week after dev picked them up at 3 days",
       "matchManagers": ["argocd"],
       "matchFileNames": ["clusters/prod/**"],
+      "automerge": true,
       "groupName": "prod infrastructure",
       "additionalBranchPrefix": "prod-",
       "minimumReleaseAge": "10 days"
@@ -96,6 +85,7 @@
     {
       "description": "with the ci pins and bootstrap version that follow prod",
       "matchDepTypes": ["prod"],
+      "automerge": true,
       "groupName": "prod infrastructure",
       "additionalBranchPrefix": "prod-",
       "minimumReleaseAge": "10 days"
