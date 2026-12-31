@@ -46,61 +46,28 @@
   },
   "packageRules": [
     {
-      "description": "bumps that reach both clusters at once are merged by hand; the dev and prod rules below override this",
-      "matchManagers": ["custom.regex", "kubernetes", "argocd"],
-      "groupName": "shared infrastructure",
-      "automerge": false,
-      "addLabels": ["deploy"]
-    },
-    {
       "description": "a postgres major is an offline pg_upgrade, done by hand",
       "matchPackageNames": ["ghcr.io/cloudnative-pg/postgresql"],
       "matchUpdateTypes": ["major"],
       "enabled": false
     },
     {
-      "description": "infra bumps reach dev first, in their own pr, and merge themselves",
-      "matchManagers": ["argocd"],
-      "matchFileNames": ["clusters/dev/**"],
-      "automerge": true,
+      "description": "infra bumps and their ci pins reach dev first, at the preset's 3 days",
+      "matchJsonata": ["depType = 'dev' or $contains(packageFile, 'clusters/dev/')"],
       "groupName": "dev infrastructure",
       "additionalBranchPrefix": "dev-"
     },
     {
-      "description": "with the ci pins that follow dev",
-      "matchDepTypes": ["dev"],
-      "automerge": true,
-      "groupName": "dev infrastructure",
-      "additionalBranchPrefix": "dev-"
-    },
-    {
-      "description": "the same bumps reach prod a week after dev picked them up at 3 days",
-      "matchManagers": ["argocd"],
-      "matchFileNames": ["clusters/prod/**"],
-      "automerge": true,
+      "description": "and prod a week later, at 10 days",
+      "matchJsonata": ["depType = 'prod' or $contains(packageFile, 'clusters/prod/')"],
       "groupName": "prod infrastructure",
       "additionalBranchPrefix": "prod-",
       "minimumReleaseAge": "10 days"
     },
     {
-      "description": "with the ci pins and bootstrap version that follow prod",
-      "matchDepTypes": ["prod"],
-      "automerge": true,
-      "groupName": "prod infrastructure",
-      "additionalBranchPrefix": "prod-",
-      "minimumReleaseAge": "10 days"
-    },
-    {
-      "description": "k3s cannot skip a kubernetes minor, so each one is its own step",
-      "matchPackageNames": ["k3s-io/k3s"],
-      "separateMultipleMinor": true
-    },
-    {
-      "description": "and goes in its own pr per cluster, merged by hand",
-      "matchPackageNames": ["k3s-io/k3s"],
-      "matchUpdateTypes": ["major", "minor"],
-      "groupName": null,
-      "automerge": false
+      "description": "majors get their own pr",
+      "matchUpdateTypes": ["major"],
+      "groupName": null
     }
   ]
 }
